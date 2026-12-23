@@ -29,6 +29,12 @@ public class ContactResolver {
     public Map<String, Object> sendContactForm(@Argument ContactInput input) {
         Map<String, Object> response = new HashMap<>();
         
+        if (input.getRequestType() == RequestType.RESERVATION && "2026-12-24".equals(input.getDate())) {
+            response.put("success", false);
+            response.put("message", "Unser Restaurant ist am 24.12.2026 geschlossen. Reservierungen sind an diesem Tag nicht möglich.");
+            return response;
+        }
+
         try {
             // Validate reCAPTCHA
             if (!reCaptchaService.validateCaptcha(input.getCaptchaToken())) {

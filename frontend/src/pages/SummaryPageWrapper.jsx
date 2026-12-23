@@ -63,13 +63,13 @@ export default function SummaryPageWrapper() {
       const data = JSON.parse(localStorage.getItem("checkoutFormData") || "{}");
       const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-      // Prüfe auf Weihnachtsfeirtag (24.12.2025)
+      // Prüfe auf Weihnachtsfeirtag (24.12.2026)
       const now = new Date();
-      const christmasStart = new Date(2025, 11, 24); // 24. Dezember 2025
-      const christmasEnd = new Date(2025, 11, 25); // 25. Dezember 2025
+      const christmasStart = new Date(2026, 11, 24); // 24. Dezember 2026
+      const christmasEnd = new Date(2026, 11, 25); // 25. Dezember 2026
       
       if (now >= christmasStart && now < christmasEnd) {
-        setValidationError("🎄 Unser Restaurant ist am 24.12.2025 geschlossen. Ab dem 25. Dezember sind wir wieder für Sie da!");
+        setValidationError("🎄 Unser Restaurant ist am 24.12.2026 geschlossen. Ab dem 25. Dezember sind wir wieder für Sie da!");
         return;
       }
 

@@ -8,10 +8,10 @@ const ChristmasPopup = () => {
     const today = new Date().toDateString();
     const lastShown = localStorage.getItem('christmasPopupShown');
     
-    // Popup nur am 24.12.2025 anzeigen
+    // Popup nur am 24.12.2026 anzeigen
     const now = new Date();
-    const christmas = new Date(2025, 11, 24); // Dezember hat Index 11
-    const christmasEnd = new Date(2025, 11, 25); // 25. Dezember
+    const christmas = new Date(2026, 11, 24); // Dezember hat Index 11
+    const christmasEnd = new Date(2026, 11, 25); // 25. Dezember
 
     if (now >= christmas && now < christmasEnd && lastShown !== today) {
       setShowPopup(true);
@@ -45,7 +45,7 @@ const ChristmasPopup = () => {
               wir wünschen Ihnen <strong>Frohe Weihnachten</strong> und einen <strong>guten Rutsch</strong> ins neue Jahr! 🥳
             </p>
             <p style={{ fontSize: "1rem", color: "#795548", marginBottom: "2rem" }}>
-              Unser Restaurant ist am <strong>24.12.2025</strong> geschlossen.
+              Unser Restaurant ist am <strong>24.12.2026</strong> geschlossen.
             </p>
             <p style={{ fontSize: "1rem", color: "#795548", marginBottom: "1.5rem" }}>
               Ab dem <strong>25. Dezember</strong> sind wir wieder für Sie da!
