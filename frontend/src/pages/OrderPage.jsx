@@ -18,10 +18,10 @@ const OnlineOrdering = () => {
 
   const today = new Date().getDay();
   
-  // Prüfe auf Weihnachtsfeirtag (24.12.2025)
+  // Prüfe auf Weihnachtsfeirtag (24.12.2026)
   const now = new Date();
-  const christmasStart = new Date(2025, 11, 24); // 24. Dezember 2025
-  const christmasEnd = new Date(2025, 11, 25); // 25. Dezember 2025
+  const christmasStart = new Date(2026, 11, 24); // 24. Dezember 2026
+  const christmasEnd = new Date(2026, 11, 25); // 25. Dezember 2026
   const isChristmasDay = now >= christmasStart && now < christmasEnd;
   
   // Alte Öffnungszeiten-Prüfung (auskommentiert)
@@ -86,7 +86,7 @@ const readCart = () => JSON.parse(localStorage.getItem("cart") || "[]");
 const addToCart = (product) => {
   if (!isOpen) {
     if (isChristmasDay) {
-      alert("🎄 Unser Restaurant ist am 24.12.2025 geschlossen. Ab dem 25. Dezember sind wir wieder für Sie da!");
+      alert("🎄 Unser Restaurant ist am 24.12.2026 geschlossen. Ab dem 25. Dezember sind wir wieder für Sie da!");
     } else {
       alert("Wir nehmen Bestellungen nur während der Öffnungszeiten entgegen.");
     }
@@ -198,7 +198,7 @@ const addToCart = (product) => {
             <span className="badge bg-light text-dark px-4 py-3">
               <FaTimesCircle className="me-2 text-danger" /> 
               {isChristmasDay 
-                ? "🎄 Restaurant am 24.12.2025 geschlossen – Ab dem 25. Dezember geöffnet" 
+                ? "🎄 Restaurant am 24.12.2026 geschlossen – Ab dem 25. Dezember geöffnet" 
                 : "Momentan geschlossen – bitte während der Öffnungszeiten bestellen"}
             </span>
           )}

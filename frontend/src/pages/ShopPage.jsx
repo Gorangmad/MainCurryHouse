@@ -75,6 +75,11 @@ const HeroSection = () => {
       return;
     }
     
+    if (requestType === 'reservation' && formData.date === '2026-12-24') {
+      setFormStatus({ loading: false, error: "🎄 Unser Restaurant ist am 24.12.2026 geschlossen. Reservierungen sind an diesem Tag nicht möglich.", success: false });
+      return;
+    }
+
     setFormStatus({ loading: true, error: null, success: false });
 
     try {

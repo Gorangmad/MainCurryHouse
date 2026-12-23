@@ -15,7 +15,9 @@ import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -65,6 +67,9 @@ public class OrderResolver {
     // Mutation: Create a new order
     @MutationMapping
     public Order createOrder(@Argument OrderInput input) throws IOException {
+        if (LocalDate.now(ZoneId.of("Europe/Berlin")).equals(LocalDate.of(2026, 12, 24))) {
+            throw new IllegalStateException("Unser Restaurant ist am 24.12.2026 geschlossen. Ab dem 25. Dezember sind wir wieder für Sie da!");
+        }
         List<OrderProduct> products = input.getProducts().stream()
                 .map(productInput -> new OrderProduct(
                         productInput.getProductId(),
